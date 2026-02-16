@@ -9,7 +9,6 @@ import {
   RefreshControl,
 } from "react-native";
 
-// Define the shape of the data from JSONPlaceholder
 interface Post {
   userId: number;
   id: number;

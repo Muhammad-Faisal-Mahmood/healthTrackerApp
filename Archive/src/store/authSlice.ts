@@ -19,14 +19,12 @@ const authSlice = createSlice({
       state.isAuthenticated = true;
       state.user = { name: action.payload.name };
 
-      // Persist to AsyncStorage
       saveUser(state.user);
     },
     logout(state) {
       state.isAuthenticated = false;
       state.user = null;
 
-      // Remove from AsyncStorage
       saveUser(null);
     },
     setUser(state, action: PayloadAction<{ name: string }>) {

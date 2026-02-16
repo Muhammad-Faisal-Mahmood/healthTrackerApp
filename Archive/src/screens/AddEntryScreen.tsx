@@ -31,7 +31,6 @@ const SYMPTOMS_LIST = [
 export default function AddEntryScreen() {
   const dispatch = useDispatch();
 
-  // Form State
   const [heartRate, setHeartRate] = useState("");
   const [systolic, setSystolic] = useState("");
   const [diastolic, setDiastolic] = useState("");
@@ -40,7 +39,6 @@ export default function AddEntryScreen() {
   const [notes, setNotes] = useState("");
   const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
 
-  // Validation & Modal State
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [showHealthModal, setShowHealthModal] = useState(false);
 
@@ -92,10 +90,8 @@ export default function AddEntryScreen() {
       notes,
     };
 
-    // 1. Dispatch to Store
     dispatch(addEntry(entry));
 
-    // 2. Logic: Show Modal if Alerts exist, otherwise standard browser alert for success
     const alerts = checkAlerts(entry);
     if (hasAnyAlert(alerts)) {
       setShowHealthModal(true);
@@ -271,12 +267,11 @@ const styles = StyleSheet.create({
   symptomText: { color: "#666" },
   symptomTextActive: { color: "#fff", fontWeight: "bold" },
 
-  // Modal Styles
   modalOverlay: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "rgba(0,0,0,0.5)", // Darkens the background
+    backgroundColor: "rgba(0,0,0,0.5)",
   },
   modalView: {
     width: "80%",

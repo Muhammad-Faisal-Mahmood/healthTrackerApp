@@ -92,10 +92,8 @@ export default function AddEntryScreen() {
       notes,
     };
 
-    // 1. Dispatch to Store
     dispatch(addEntry(entry));
 
-    // 2. Logic: Show Modal if Alerts exist, otherwise standard browser alert for success
     const alerts = checkAlerts(entry);
     if (hasAnyAlert(alerts)) {
       setShowHealthModal(true);
@@ -271,7 +269,6 @@ const styles = StyleSheet.create({
   symptomText: { color: "#666" },
   symptomTextActive: { color: "#fff", fontWeight: "bold" },
 
-  // Modal Styles
   modalOverlay: {
     flex: 1,
     justifyContent: "center",

@@ -17,12 +17,10 @@ import { checkAlerts } from "../utils/healthLogic";
 export default function HistoryScreen() {
   const entries = useSelector((state: RootState) => state.health.entries);
 
-  // Sorting state: 'desc' (Newest first) or 'asc' (Oldest first)
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   const [selectedEntry, setSelectedEntry] = useState<HealthEntry | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
 
-  // Logic to sort entries based on the date
   const sortedEntries = useMemo(() => {
     return [...entries].sort((a, b) => {
       const dateA = new Date(a.date).getTime();
@@ -193,12 +191,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: "#eee",
-    // Shadow for iOS
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
-    // Elevation for Android
     elevation: 2,
   },
   cardRow: {

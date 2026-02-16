@@ -17,7 +17,6 @@ export default function DashboardScreen({ navigation }: Props) {
   const entries = useSelector((state: RootState) => state.health.entries);
   const latestEntry = entries[0];
 
-  // Load entries from AsyncStorage
   useEffect(() => {
     const init = async () => {
       const storedEntries = await loadEntries();
@@ -28,7 +27,6 @@ export default function DashboardScreen({ navigation }: Props) {
     init();
   }, [dispatch]);
 
-  // Save entries whenever they change
   useEffect(() => {
     saveEntries(entries);
   }, [entries]);
