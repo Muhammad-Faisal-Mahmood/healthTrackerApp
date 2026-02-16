@@ -198,7 +198,6 @@ Dashboard Screen
 
 - Lightweight and sufficient for current data volume requirements
 - Built-in with React Native ecosystem
-- Asynchronous API prevents UI blocking
 - Simple key-value storage matches application needs
 - No server infrastructure required
 
@@ -250,56 +249,32 @@ Dashboard Screen
 
 ### Business Logic Assumptions
 
-1. **Health Metric Ranges**
-   - Heart Rate: 40-200 BPM (based on extreme but physiologically possible values)
-   - SpO₂: 70-100% (70% allows for critical but valid readings)
-   - Temperature: 34-42°C (covers hypothermia to severe fever range)
-   - Blood Pressure: Any positive systolic/diastolic values accepted
-
-2. **Abnormal Thresholds**
-   - High heart rate: >120 BPM (above typical resting range)
-   - Low SpO₂: <90% (medical intervention typically recommended)
-   - High temperature: >39°C (moderate fever threshold)
-   - Note: These are simplified thresholds; real medical assessment requires context
-
-3. **Single User Application**
+1. **Single User Application**
    - Application designed for individual use
    - No multi-user or family account support
    - All data belongs to the logged-in user
 
 ### Technical Assumptions
 
-4. **Authentication Model**
-   - Mock authentication is sufficient for demonstration
-   - No backend API required
-   - Session persists until explicit logout
-   - Credentials stored in plain text (acceptable for prototype only)
-
-5. **Data Persistence**
-   - AsyncStorage capacity is sufficient for expected data volume
-   - Data loss from app uninstall is acceptable
-   - No cloud backup or sync required
-   - Single device usage (no cross-device sync)
-
-6. **Network Connectivity**
+2. **Network Connectivity**
    - App functions offline except for Mock API screen
    - No real-time data sync
    - JSON API example demonstrates capability but isn't core feature
 
-7. **Date/Time Handling**
+3. **Date/Time Handling**
    - Device clock is accurate
    - ISO string format sufficient for date storage
    - Timezone handling not required (assumes single timezone usage)
 
 ### User Experience Assumptions
 
-8. **Input Method**
+4. **Input Method**
    - Users will input numeric values correctly
    - Symptoms are limited to predefined list (no custom symptoms)
    - Users understand medical terminology (BPM, SpO₂, etc.)
    - Notes field is optional and free-form
 
-9. **Error Handling**
+5. **Error Handling**
    - Client-side validation is sufficient
    - Users will read and understand error messages
    - Alert modal is adequate for health warnings (no emergency call feature)
@@ -310,53 +285,19 @@ Dashboard Screen
 
 ### Functional Limitations
 
-1. **No Data Backup or Export**
-   - Data only exists locally on device
-   - No export to CSV, PDF, or sharing capabilities
-   - Uninstalling app results in permanent data loss
-   - **Impact**: Users cannot preserve historical data or share with healthcare providers
-   - **Workaround**: Manual data entry into external systems if needed
-
-2. **Limited Health Metrics**
-   - Only tracks 5 core metrics (HR, BP, SpO₂, Temp, Symptoms)
-   - No support for: weight, BMI, medication tracking, sleep data, exercise logs
-   - **Impact**: Not comprehensive enough for complete health monitoring
-   - **Future Enhancement**: Modular metric system to add custom measurements
-
-3. **No Data Visualization**
+1. **No Data Visualization**
    - No charts or graphs for trend analysis
    - Cannot view metric changes over time visually
    - **Impact**: Harder to identify patterns or trends
-   - **Future Enhancement**: Integration with charting library (e.g., react-native-chart-kit)
 
-4. **No Reminder System**
-   - No scheduled notifications for data entry
-   - Users must remember to log manually
-   - **Impact**: Risk of inconsistent or missed entries
-   - **Future Enhancement**: Push notification integration
-
-5. **Single User Only**
+2. **Single User Only**
    - Cannot switch between multiple user profiles
    - No family or caregiver access
    - **Impact**: Limited to individual use cases
-   - **Future Enhancement**: Multi-user support with profile switching
 
 ### Technical Limitations
 
-6. **Mock Authentication**
-   - Hardcoded credentials (security risk if deployed)
-   - No password recovery mechanism
-   - No token-based authentication
-   - **Impact**: Not suitable for production deployment
-   - **Migration Path**: Implement OAuth2/JWT with backend service
-
-7. **No Offline-First Architecture**
-   - While data persists locally, there's no conflict resolution
-   - No eventual consistency mechanisms if backend is added later
-   - **Impact**: Difficult to retrofit cloud sync without refactoring
-   - **Future Enhancement**: Implement offline-first patterns (e.g., Redux Offline)
-
-8. **Performance Constraints**
+3. **Performance Constraints**
    - No pagination on history screen
    - Entire entry array loads into memory
    - **Impact**: Potential slowdown with 1000+ entries
