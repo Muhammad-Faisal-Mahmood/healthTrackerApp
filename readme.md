@@ -221,20 +221,7 @@ Dashboard Screen
 - Medical thresholds can be easily adjusted in one place
 - No external validation library dependencies
 
-### 4. **Component Organization**
-
-**Decision**: Minimal component extraction with most UI logic in screen components.
-
-**Rationale**:
-
-- Faster initial development
-- Reduced prop-drilling for simple application
-- Easier to understand for code reviewers
-- Components can be extracted later if reuse patterns emerge
-
-**Improvement Opportunity**: Extract reusable form inputs, symptom selectors, and alert modals as the application scales.
-
-### 5. **TypeScript Integration**
+### 4. **TypeScript Integration**
 
 **Decision**: Use TypeScript throughout the application.
 
@@ -246,7 +233,7 @@ Dashboard Screen
 - Easier refactoring with confidence
 - Industry best practice for production applications
 
-### 6. **Navigation Pattern**
+### 5. **Navigation Pattern**
 
 **Decision**: Use Stack Navigator with conditional rendering based on auth state.
 
@@ -256,17 +243,6 @@ Dashboard Screen
 - Standard mobile app navigation pattern
 - Easy to extend with drawer or tab navigation later
 - Native feel on both iOS and Android
-
-### 7. **Form State Management**
-
-**Decision**: Use local component state (useState) for form data instead of Redux.
-
-**Rationale**:
-
-- Form data is transient (doesn't need global access)
-- Avoids Redux boilerplate for temporary data
-- Better performance (no unnecessary global state updates)
-- Simpler to clear/reset forms
 
 ---
 
