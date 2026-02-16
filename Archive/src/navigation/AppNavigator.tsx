@@ -24,7 +24,7 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function AppNavigator() {
   const isAuthenticated = useSelector(
-    (state: RootState) => !!state.auth.isAuthenticated, // The !! double-bang forces boolean
+    (state: RootState) => !!state.auth.isAuthenticated,
   );
 
   const dispatch = useDispatch();
